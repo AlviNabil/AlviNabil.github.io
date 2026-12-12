@@ -90,6 +90,18 @@ export const experience = [
     },
 ];
 
+export const research = [
+    {
+        title: "BanglaQuant: Post-Training Quantization for Bangla on Edge Devices",
+        repo: "https://github.com/AlviNabil/BanglaQuant",
+        points: [
+            "Quantizing my thesis classifier with different methods; measuring size, memory and speed on an M1.",
+            "Researching how quantization affects Bangla compared with other languages in small LLMs.",
+            "Profiling where quantized models spend their time on CPU, then extending the study to GPU and NPU.",
+        ],
+    },
+];
+
 export const education = [
     {
         org: "Khulna University of Engineering & Technology (KUET)",
