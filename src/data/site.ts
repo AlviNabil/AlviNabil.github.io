@@ -4,7 +4,7 @@ export const site = {
     restName: "Ahmmed Nabil",
     description: "AI/ML researcher and engineer in NLP, GPU computing, on-device AI, and Human-AI interaction. Also interested in computer vision, astrophysics, and fractals.",
     headline: "AI/ML Researcher & Engineer",
-    role: "Senior Software Engineer, bKash Ltd.",
+    role: "Senior Engineer, bKash Ltd.",
     seeking: "Seeking PhD admission for Fall 2027",
     email: "alvi.nabil.aan@gmail.com",
     phone: "+8801915300005",
@@ -77,7 +77,7 @@ export const activities = [
 export const experience = [
     {
         org: "bKash Ltd.",
-        role: "Senior Software Engineer",
+        role: "Senior Engineer",
         period: "April 2023 – present",
         location: "Dhaka, Bangladesh",
         points: [
@@ -90,12 +90,24 @@ export const experience = [
     },
 ];
 
+export const research = [
+    {
+        title: "BanglaQuant: Post-Training Quantization for Bangla on Edge Devices",
+        repo: "https://github.com/AlviNabil/BanglaQuant",
+        points: [
+            "Quantizing my thesis classifier with different methods; measuring size, memory and speed on an M1.",
+            "Researching how quantization affects Bangla compared with other languages in small LLMs.",
+            "Profiling where quantized models spend their time on CPU, then extending the study to GPU and NPU.",
+        ],
+    },
+];
+
 export const education = [
     {
         org: "Khulna University of Engineering & Technology (KUET)",
         role: "BSc in Computer Science & Engineering",
         grade: "CGPA 3.55 / 4.00 (3.82 average in the last four semesters)",
-        period: "January 2018 – March 2023",
+        period: "November 2017 – February 2023",
         location: "Khulna, Bangladesh",
         points: [
             "Undergraduate thesis in natural language processing, published as first author at IEEE EICT 2023.",
@@ -133,7 +145,7 @@ export const awards = [
     {
         title: "Bangladesh Mathematical Olympiad",
         items: [
-            "Regional Champion, 2014, Barishal, Bangladesh; Level: Secondary",
+            "Regional First Runner-Up, 2014, Barishal, Bangladesh; Level: Secondary",
             "National Runner-Up, 2012, Bangladesh; Level: Junior",
             "Regional Champion, 2012, Barishal, Bangladesh; Level: Junior",
             "National Runner-Up, 2009, Bangladesh; Level: Primary",

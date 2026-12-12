@@ -4,6 +4,7 @@ import Base from "../layout/base.astro";
 import {
     site,
     experience,
+    research,
     education,
     awards,
     interests,
@@ -18,7 +19,10 @@ const publications = (await getCollection("publications")).sort(
 const projects = (await getCollection("projects")).sort(
     (a, b) => a.data.order - b.data.order,
 );
-const featured = projects.filter((p) => p.data.featured);
+
+const featured = projects.filter(
+    (p) => p.data.featured && p.data.tag !== "Research",
+);
 
 const skills = [
     {
@@ -57,23 +61,27 @@ const skills = [
 <Base title={`CV · ${site.name}`} bare>
     <div class="cv-actions no-print">
         <a href="/">&larr; Back to site</a>
-        <a href="/Alvi-Ahmmed-Nabil-CV.pdf" download>Download CV</a>
+        <a href="/Alvi-Ahmmed-Nabil-CV.pdf" download>
+            Download CV
+        </a>
     </div>
 
     <article class="cv">
         <header class="cv-head">
             <h1>{site.name}</h1>
             <p class="cv-contact">
-                <a href={`mailto:${site.email}`}>{site.email}</a>{" · "}<a
-                    href={`tel:${site.phone}`}>{site.phone}</a
-                >
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+                {" · "}
+                <a href={`tel:${site.phone}`}>{site.phone}</a>
             </p>
             <p class="cv-contact">
-                <a href={site.url}>Website</a>{" · "}<a href={site.linkedin}
-                    >LinkedIn</a
-                >{" · "}<a href={site.huggingface}>Hugging Face</a>{" · "}<a
-                    href={site.github}>GitHub</a
-                >
+                <a href={site.url}>Website</a>
+                {" · "}
+                <a href={site.linkedin}>LinkedIn</a>
+                {" · "}
+                <a href={site.huggingface}>Hugging Face</a>
+                {" · "}
+                <a href={site.github}>GitHub</a>
             </p>
         </header>
 
@@ -85,159 +93,161 @@ const skills = [
 
         <section>
             <h2>Education</h2>
-            {
-                education.map((e) => (
-                    <div class="entry">
-                        <div class="entry-head">
-                            <span class="org">{e.org}</span>
-                            <span class="when">{e.period}</span>
-                        </div>
-                        <div class="entry-sub">
-                            {e.role}
-                            {e.grade ? ` · ${e.grade}` : ""} · {e.location}
-                        </div>
-                        {e.points.length > 0 && (
-                            <ul>
-                                {e.points.map((pt) => (
-                                    <li>{pt}</li>
-                                ))}
-                            </ul>
-                        )}
+            {education.map((e) => (
+                <div class="entry">
+                    <div class="entry-head">
+                        <span class="org">{e.org}</span>
+                        <span class="when">{e.period}</span>
                     </div>
-                ))
-            }
-        </section>
-
-        <section>
-            <h2>Publications</h2>
-            {
-                publications.map((p) => (
-                    <div class="entry">
-                        <div class="pub-title">
-                            {p.data.url ? (
-                                <a href={p.data.url}>{p.data.title}</a>
-                            ) : (
-                                p.data.title
-                            )}
-                        </div>
-                        <div class="pub-meta">
-                            {p.data.authors.join(", ")}. {p.data.venue},{" "}
-                            {p.data.location}, {p.data.year}
-                            {p.data.pages ? `, pp. ${p.data.pages}` : ""}.
-                        </div>
+                    <div class="entry-sub">
+                        {e.role}
+                        {e.grade ? ` · ${e.grade}` : ""} · {e.location}
                     </div>
-                ))
-            }
-        </section>
-
-        <section>
-            <h2>Experience</h2>
-            {
-                experience.map((e) => (
-                    <div class="entry">
-                        <div class="entry-head">
-                            <span class="org">
-                                {e.role}, {e.org}
-                            </span>
-                            <span class="when">{e.period}</span>
-                        </div>
-                        <div class="entry-sub">{e.location}</div>
+                    {e.points.length > 0 && (
                         <ul>
                             {e.points.map((pt) => (
                                 <li>{pt}</li>
                             ))}
                         </ul>
-                    </div>
-                ))
-            }
+                    )}
+                </div>
+            ))}
         </section>
 
         <section>
-            <h2>Selected Projects</h2>
-            {
-                featured.map((p) => (
-                    <div class="entry">
-                        <div class="entry-head">
-                            <span class="org">
-                                {p.data.tag && `(${p.data.tag}) `}
-                                {p.data.repo ? (
-                                    <a href={p.data.repo}>{p.data.title}</a>
-                                ) : (
-                                    p.data.title
-                                )}
-                            </span>
-                            <span class="when">{p.data.year}</span>
-                        </div>
-                        <ul>
-                            <li>
-                                {p.data.blurb} Using {p.data.stack.join(", ")}.
-                                {p.data.repo && (
-                                    <>
-                                        {" "}
-                                        <a href={p.data.repo}>(GitHub)</a>
-                                    </>
-                                )}
-                            </li>
-                        </ul>
+            <h2>Publications</h2>
+            {publications.map((p) => (
+                <div class="entry">
+                    <div class="pub-title">
+                        {p.data.url ? (
+                            <a href={p.data.url}>{p.data.title}</a>
+                        ) : (
+                            p.data.title
+                        )}
                     </div>
-                ))
-            }
+                    <div class="pub-meta">
+                        {p.data.authors.join(", ")}. {p.data.venue},{" "}
+                        {p.data.location}, {p.data.year}
+                        {p.data.pages ? `, pp. ${p.data.pages}` : ""}.
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section>
+            <h2>Ongoing Research</h2>
+            {research.map((r) => (
+                <div class="entry">
+                    <div class="entry-head">
+                        <span class="org">
+                            <a href={r.repo}>{r.title}</a>
+                        </span>
+                    </div>
+                    <ul>
+                        {r.points.map((pt) => (
+                            <li>{pt}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            {experience.map((e) => (
+                <div class="entry">
+                    <div class="entry-head">
+                        <span class="org">
+                            {e.role}, {e.org}
+                        </span>
+                        <span class="when">{e.period}</span>
+                    </div>
+                    <div class="entry-sub">{e.location}</div>
+                    <ul>
+                        {e.points.map((pt) => (
+                            <li>{pt}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </section>
+
+        <section class="keep-together">
+            <h2>Selected Projects</h2>
+            {featured.map((p) => (
+                <div class="entry">
+                    <div class="entry-head">
+                        <span class="org">
+                            {p.data.tag && `(${p.data.tag}) `}
+                            {p.data.repo ? (
+                                <a href={p.data.repo}>{p.data.title}</a>
+                            ) : (
+                                p.data.title
+                            )}
+                        </span>
+                        <span class="when">{p.data.year}</span>
+                    </div>
+                    <ul>
+                        <li>
+                            {p.data.blurb} Using {p.data.stack.join(", ")}.
+                            {p.data.repo && (
+                                <>
+                                    {" "}
+                                    <a href={p.data.repo}>(GitHub)</a>
+                                </>
+                            )}
+                        </li>
+                    </ul>
+                </div>
+            ))}
         </section>
 
         <section>
             <h2>Test Scores</h2>
             <ul class="tight">
-                {
-                    tests.map((t) => (
-                        <li>
-                            <span class="label">{t.name}:</span> {t.detail}
-                        </li>
-                    ))
-                }
+                {tests.map((t) => (
+                    <li>
+                        <span class="label">{t.name}:</span> {t.detail}
+                    </li>
+                ))}
             </ul>
         </section>
 
         <section>
             <h2>Technical Skills</h2>
             <ul class="tight">
-                {
-                    skills.map((s) => (
-                        <li>
-                            <span class="label">{s.group}:</span>{" "}
-                            {s.items.join(", ")}
-                        </li>
-                    ))
-                }
+                {skills.map((s) => (
+                    <li>
+                        <span class="label">{s.group}:</span>{" "}
+                        {s.items.join(", ")}
+                    </li>
+                ))}
             </ul>
         </section>
 
         <section>
             <h2>Activities</h2>
             <ul class="tight">
-                {
-                    activities.map((a) => (
-                        <li>
-                            <span class="label">{a.title}</span>. {a.detail}
-                        </li>
-                    ))
-                }
+                {activities.map((a) => (
+                    <li>
+                        <span class="label">{a.title}</span>. {a.detail}
+                    </li>
+                ))}
             </ul>
         </section>
 
         <section>
             <h2>Awards</h2>
-            {
-                awards.map((a) => (
-                    <div class="entry">
-                        <div class="org">{a.title}</div>
-                        <ul>
-                            {(a.cvItems ?? a.items).map((it) => (
-                                <li>{it}</li>
-                            ))}
-                        </ul>
-                    </div>
-                ))
-            }
+            {awards.map((a) => (
+                <div class="entry">
+                    <div class="org">{a.title}</div>
+                    <ul>
+                        {(a.cvItems ?? a.items).map((it) => (
+                            <li>{it}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </section>
     </article>
 </Base>
@@ -403,6 +413,10 @@ const skills = [
         .cv section {
             break-inside: auto;
             margin-bottom: 8pt;
+        }
+        /* never split these sections across pages: move the whole section instead */
+        .cv section.keep-together {
+            break-inside: avoid;
         }
         .cv h2 {
             break-after: avoid;
